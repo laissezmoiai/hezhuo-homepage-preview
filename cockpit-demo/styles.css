@@ -1,0 +1,1629 @@
+/* 和琢智能旅行调度系统 · 方案与产品交互驾驶舱 (Cockpit Prototype) */
+:root {
+  --bg-app: #f3f6f3;
+  --bg-panel: #ffffff;
+  --bg-subtle: #edf2ee;
+  --bg-hover: #e4ece6;
+  --border: #d8e2da;
+  --border-strong: #b8c9bc;
+  --text-main: #18261e;
+  --text-secondary: #4a5d52;
+  --text-muted: #768a7e;
+  --brand: #2b5b44;
+  --brand-hover: #204734;
+  --brand-soft: #e3efe8;
+  --brand-glow: rgba(43, 91, 68, 0.16);
+  --accent: #d97706;
+  --accent-soft: #fef3c7;
+  --good: #059669;
+  --good-soft: #d1fae5;
+  --warn: #d97706;
+  --warn-soft: #fef3c7;
+  --bad: #dc2626;
+  --bad-soft: #fee2e2;
+  --info: #2563eb;
+  --info-soft: #dbeafe;
+  --map-water: #d7e8f2;
+  --map-land: #eef3ee;
+  --map-park: #dcebd9;
+  --map-grid: rgba(43, 91, 68, 0.07);
+  --shadow-sm: 0 1px 3px rgba(20, 38, 28, 0.06);
+  --shadow-md: 0 6px 20px rgba(20, 38, 28, 0.08);
+  --shadow-lg: 0 16px 40px rgba(20, 38, 28, 0.14);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+/* 极光蓝 Aurora */
+[data-theme="aurora"] {
+  --bg-app: #f1f5f9;
+  --bg-subtle: #e8eff7;
+  --bg-hover: #dde7f3;
+  --border: #d5e0ec;
+  --border-strong: #b1c5dc;
+  --text-main: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --brand: #1d4ed8;
+  --brand-hover: #1e40af;
+  --brand-soft: #dbeafe;
+  --brand-glow: rgba(29, 78, 216, 0.16);
+  --map-water: #cbe3f8;
+  --map-land: #f1f5f9;
+  --map-park: #dcfce7;
+}
+
+/* 夕阳橙 Sunset */
+[data-theme="sunset"] {
+  --bg-app: #faf6f2;
+  --bg-subtle: #f4ece3;
+  --bg-hover: #ece0d2;
+  --border: #e6d8c9;
+  --border-strong: #cfb8a0;
+  --text-main: #291b12;
+  --text-secondary: #634b3b;
+  --text-muted: #8c715e;
+  --brand: #c2410c;
+  --brand-hover: #9a3412;
+  --brand-soft: #ffedd5;
+  --brand-glow: rgba(194, 65, 12, 0.16);
+  --map-water: #dbeafe;
+  --map-land: #f9f3ec;
+  --map-park: #e3f1df;
+}
+
+/* 星空黑 Obsidian */
+[data-theme="obsidian"] {
+  --bg-app: #0c1219;
+  --bg-panel: #151e29;
+  --bg-subtle: #1d2938;
+  --bg-hover: #253447;
+  --border: #28374a;
+  --border-strong: #3b516d;
+  --text-main: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --brand: #38bdf8;
+  --brand-hover: #0ea5e9;
+  --brand-soft: rgba(56, 189, 248, 0.15);
+  --brand-glow: rgba(56, 189, 248, 0.22);
+  --accent: #fbbf24;
+  --accent-soft: rgba(251, 191, 36, 0.16);
+  --good: #34d399;
+  --good-soft: rgba(52, 211, 153, 0.16);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.16);
+  --bad: #f87171;
+  --bad-soft: rgba(248, 113, 113, 0.18);
+  --info: #60a5fa;
+  --info-soft: rgba(96, 165, 250, 0.16);
+  --map-water: #0f2942;
+  --map-land: #16212e;
+  --map-park: #142c24;
+  --map-grid: rgba(148, 163, 184, 0.08);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg-app);
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+button, input, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* ==================== App Shell ==================== */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Top Global Header */
+.topbar {
+  min-height: 52px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 7px 14px;
+  gap: 8px 12px;
+  flex-shrink: 0;
+  z-index: 30;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px var(--brand-glow);
+  flex-shrink: 0;
+}
+
+[data-theme="obsidian"] .brand-logo {
+  color: #0b131e;
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+/* Mode Switcher (一模三态) */
+.mode-switcher {
+  display: flex;
+  align-items: center;
+  background: var(--bg-subtle);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  gap: 2px;
+}
+
+.mode-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.mode-btn:hover {
+  color: var(--text-main);
+}
+
+.mode-btn.active {
+  background: var(--brand);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="obsidian"] .mode-btn.active {
+  color: #09111a;
+}
+
+/* Right Utility Controls */
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.theme-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.theme-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: transform 0.15s ease;
+}
+
+.theme-dot:hover {
+  transform: scale(1.15);
+}
+
+.theme-dot.active {
+  border-color: var(--text-main);
+  transform: scale(1.15);
+}
+
+.btn-chip {
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-chip:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+.btn-chip.active-toggle {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-primary {
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--brand);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px var(--brand-glow);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  background: var(--brand-hover);
+}
+
+[data-theme="obsidian"] .btn-primary {
+  color: #09111a;
+}
+
+/* ==================== Instrument Gauges Bar (驾驶舱仪表台) ==================== */
+.cockpit-hud {
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.hud-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 200px;
+  flex: 1 1 240px;
+}
+
+.hud-route-title {
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hud-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.hud-gauges {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  flex: 1;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.gauge-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 125px;
+  position: relative;
+}
+
+.gauge-card.highlight {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+
+.gauge-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.gauge-value {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.gauge-card.highlight .gauge-value {
+  color: var(--brand);
+}
+
+.gauge-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.status-good {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.status-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.status-bad {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+/* Interactive Controls inside HUD (Sliders / Channel / Product Tiers) */
+.hud-control-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 13px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 132px;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.slider-group input[type="range"] {
+  width: 100%;
+  accent-color: var(--brand);
+  cursor: pointer;
+  height: 4px;
+}
+
+.select-mini {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+}
+
+/* ==================== Main 3-Column Cockpit Stage ==================== */
+.cockpit-stage-wrap {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  justify-content: center;
+  background: var(--bg-app);
+}
+
+/* Mobile Simulation Frame Wrapper */
+.cockpit-stage-wrap.mobile-sim {
+  padding: 16px 0;
+  background: #1e293b;
+}
+
+.cockpit-stage {
+  display: grid;
+  grid-template-columns: 370px minmax(0, 1fr) 340px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  transition: grid-template-columns 0.22s ease;
+}
+
+.cockpit-stage.no-right-drawer {
+  grid-template-columns: 390px minmax(0, 1fr) 0px;
+}
+
+.cockpit-stage-wrap.mobile-sim .cockpit-stage {
+  width: 412px;
+  height: 100%;
+  border-radius: 32px;
+  border: 8px solid #0f172a;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  background: var(--bg-app);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* ---------- Left Column: Spatial Map & Daily Rhythm ---------- */
+.col-map {
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cockpit-stage-wrap.mobile-sim .col-map {
+  border-right: none;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  height: 320px;
+}
+
+.panel-header {
+  padding: 11px 15px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.panel-title {
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.day-filter-pills {
+  display: flex;
+  gap: 4px;
+}
+
+.day-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid transparent;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.day-pill:hover {
+  border-color: var(--border-strong);
+}
+
+.day-pill.active {
+  background: var(--brand);
+  color: #fff;
+}
+
+[data-theme="obsidian"] .day-pill.active {
+  color: #09111a;
+}
+
+.map-canvas-box {
+  position: relative;
+  flex: 1;
+  min-height: 230px;
+  background: var(--map-land);
+  overflow: hidden;
+}
+
+.map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.map-route-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 8 5;
+  animation: dashFlow 22s linear infinite;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -260;
+  }
+}
+
+.map-preview-line {
+  fill: none;
+  stroke: var(--good);
+  stroke-width: 3;
+  stroke-dasharray: 5 4;
+}
+
+.map-pin-group {
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.map-overlay-legend {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  right: 12px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 11px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  opacity: 0.96;
+}
+
+/* Daily Rhythm & Tightness Panel below Map */
+.rhythm-box {
+  padding: 12px 15px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cockpit-stage-wrap.mobile-sim .rhythm-box {
+  display: none;
+}
+
+.rhythm-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.rhythm-day-label {
+  width: 42px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.rhythm-track {
+  flex: 1;
+  height: 10px;
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+}
+
+.seg-play { background: var(--brand); }
+.seg-meal { background: #f59e0b; }
+.seg-drive { background: #64748b; }
+.seg-drive.detour { background: #ef4444; }
+
+.rhythm-km {
+  width: 86px;
+  text-align: right;
+  font-weight: 600;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+/* ---------- Center Column: Timeline Blocks & AI Copilot ---------- */
+.col-timeline {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-app);
+}
+
+.cockpit-stage-wrap.mobile-sim .col-timeline {
+  overflow: visible;
+  flex: none;
+}
+
+.timeline-toolbar {
+  padding: 10px 18px;
+  background: var(--bg-app);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.timeline-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cockpit-stage-wrap.mobile-sim .timeline-scroll {
+  overflow: visible;
+  padding: 12px;
+}
+
+/* Product Showroom Banner (Only visible in Product Mode) */
+.product-hero-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.schedule-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sched-pill {
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 132px;
+  text-align: left;
+  transition: all 0.15s;
+}
+
+.sched-pill.active {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+/* AI Staged Diff Banner */
+.ai-diff-banner {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Day Section */
+.day-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 2px;
+}
+
+.day-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.day-num-badge {
+  background: var(--brand);
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+[data-theme="obsidian"] .day-num-badge {
+  color: #09111a;
+}
+
+.day-title-text {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.day-stats-pill {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Itinerary Node Card (积木块) */
+.node-card {
+  background: var(--bg-panel);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.18s ease;
+  position: relative;
+}
+
+.node-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.node-card.selected {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-glow);
+}
+
+.node-card.just-updated {
+  border-color: var(--good);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+}
+
+.node-main {
+  display: flex;
+  align-items: stretch;
+  gap: 13px;
+  padding: 11px 13px;
+  cursor: pointer;
+}
+
+.node-thumb {
+  width: 112px;
+  height: 78px;
+  border-radius: 9px;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+  background: var(--bg-subtle);
+}
+
+.node-thumb svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.node-slot-tag {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  background: rgba(15, 23, 42, 0.76);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  backdrop-filter: blur(4px);
+}
+
+.node-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.node-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.node-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.type-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+.type-attraction { background: var(--info-soft); color: var(--info); }
+.type-restaurant { background: var(--warn-soft); color: var(--warn); }
+.type-hotel { background: var(--brand-soft); color: var(--brand); }
+.type-free { background: var(--good-soft); color: var(--good); }
+
+/* 四类客群步进器 (成人 / 学生 / 老人 / 儿童) */
+.pax-stepper-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pax-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px 7px;
+  font-size: 11.5px;
+}
+
+.pax-box-label {
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-right: 2px;
+}
+
+.pax-step-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-weight: 800;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.pax-step-btn:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.pax-num-input {
+  width: 26px;
+  text-align: center;
+  border: none;
+  background: transparent;
+  font-weight: 800;
+  font-size: 12.5px;
+  color: var(--text-main);
+  outline: none;
+  padding: 0;
+  -moz-appearance: textfield;
+}
+
+.pax-num-input::-webkit-outer-spin-button,
+.pax-num-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* 门票规格与自由活动备注条 */
+.ticket-variant-bar {
+  margin-top: 4px;
+  padding: 5px 8px;
+  background: var(--bg-subtle);
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+}
+
+.ticket-select {
+  flex: 1;
+  min-width: 170px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-size: 11.5px;
+  font-weight: 600;
+  outline: none;
+}
+
+.free-note-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px dashed var(--good);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-size: 11.5px;
+  outline: none;
+}
+
+.slot-inline-select {
+  padding: 2px 5px;
+  border-radius: 5px;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(15, 23, 42, 0.78);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+
+/* 每日底部快捷加站条 */
+.day-add-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+[data-theme="obsidian"] .day-add-strip {
+  background: rgba(30, 41, 59, 0.45);
+}
+
+/* 右侧抽屉搜索与筛选区 */
+.drawer-search-panel {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.drawer-search-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 5px 9px;
+}
+
+.drawer-search-box:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px var(--brand-glow);
+}
+
+.drawer-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.filter-chip-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: all 0.14s;
+}
+
+.filter-chip.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+[data-theme="obsidian"] .filter-chip.active {
+  color: #09111a;
+}
+
+.node-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.node-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.node-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mini-tag {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  padding: 1px 7px;
+  border-radius: 5px;
+}
+
+.mini-tag.warn-detour {
+  background: var(--bad-soft);
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.mini-tag.good-route {
+  background: var(--good-soft);
+  color: var(--good);
+  font-weight: 600;
+}
+
+.node-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  transition: all 0.14s;
+}
+
+.icon-btn:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+/* Client Expandable Detail Drawer inside Card */
+.node-expanded-detail {
+  border-top: 1px dashed var(--border);
+  background: var(--bg-subtle);
+  padding: 11px 14px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* A/B Optional Cabin Switcher inside Card (对客选择题杀手锏) */
+.ab-switcher-bar {
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+  padding: 9px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ab-options {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.ab-option-btn {
+  flex: 1;
+  min-width: 160px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-panel);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  transition: all 0.15s;
+}
+
+.ab-option-btn.active {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  font-weight: 700;
+}
+
+/* Bottom AI Copilot Bar (计调态) / Client Confirm Bar (客户态) */
+.bottom-dock {
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border);
+  padding: 10px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.ai-preset-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.ai-chip {
+  font-size: 11.5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.ai-chip:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.ai-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ai-input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  outline: none;
+  font-size: 13px;
+}
+
+.ai-input:focus {
+  border-color: var(--brand);
+  background: var(--bg-panel);
+}
+
+/* ---------- Right Column: Smart Swap Drawer (告别盲换) ---------- */
+.col-drawer {
+  background: var(--bg-panel);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cockpit-stage.no-right-drawer .col-drawer {
+  border-left: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.drawer-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.candidate-card {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.16s ease;
+}
+
+.candidate-card:hover {
+  border-color: var(--brand);
+  box-shadow: var(--shadow-md);
+}
+
+.candidate-card.current-item {
+  background: var(--bg-subtle);
+  border-style: dashed;
+}
+
+.cand-top {
+  display: flex;
+  gap: 10px;
+}
+
+.cand-thumb {
+  width: 74px;
+  height: 56px;
+  border-radius: 7px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cand-thumb svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cand-metrics {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+}
+
+.delta-badge {
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+}
+
+.delta-save { background: var(--good-soft); color: var(--good); }
+.delta-add { background: var(--warn-soft); color: var(--warn); }
+.delta-neutral { background: var(--bg-subtle); color: var(--text-secondary); }
+
+/* ==================== Modals & Toast ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 660px;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.modal-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  background: var(--bg-subtle);
+}
+
+.code-block {
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-subtle);
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.price-table th, .price-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.price-table th {
+  color: var(--text-muted);
+  font-weight: 600;
+  background: var(--bg-subtle);
+}
+
+.toast-box {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #0f172a;
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+  transform: translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  max-width: 420px;
+}
+
+.toast-box.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.drawer-close-btn {
+  display: none;
+}
+
+@media (max-width: 1220px) {
+  .topbar {
+    justify-content: space-between;
+  }
+  .mode-switcher {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  .mode-btn {
+    flex: 1;
+    justify-content: center;
+  }
+  .hud-title-block {
+    flex: 1 1 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .hud-gauges {
+    justify-content: stretch;
+    width: 100%;
+    gap: 8px;
+  }
+  .hud-control-box {
+    flex: 1 1 100%;
+    padding: 6px 10px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+  .slider-group {
+    flex: 1;
+    min-width: 110px;
+  }
+  .gauge-card {
+    flex: 1 1 160px;
+    padding: 6px 10px;
+  }
+  .cockpit-stage,
+  .cockpit-stage.no-right-drawer {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+  .col-drawer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 332px;
+    max-width: 90vw;
+    z-index: 25;
+    box-shadow: -10px 0 32px rgba(15, 23, 42, 0.18);
+    transform: translateX(0);
+    transition: transform 0.22s ease, opacity 0.2s ease;
+  }
+  .cockpit-stage.no-right-drawer .col-drawer {
+    transform: translateX(105%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .drawer-close-btn {
+    display: inline-flex;
+  }
+  .node-thumb {
+    width: 92px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 680px) {
+  .cockpit-stage,
+  .cockpit-stage.no-right-drawer {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .col-map {
+    height: 290px;
+    flex-shrink: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .col-timeline {
+    overflow: visible;
+  }
+  .timeline-scroll {
+    overflow: visible;
+  }
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能旅行调度系统 · 方案与产品交互驾驶舱 (Cockpit Prototype)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== 顶部全局模式与主题中控栏 ==================== -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-logo">和</div>
+        <div class="brand-titles">
+          <div class="brand-name">
+            <span>智能旅行调度系统</span>
+            <span class="badge-pill">方案与产品驾驶舱 vNext</span>
+          </div>
+          <div class="brand-sub">外挂交互外壳原型 · 对接 www.hezhuoai.com 底层资源与计价引擎</div>
+        </div>
+      </div>
+
+      <!-- 一模三态无缝切换器 -->
+      <nav class="mode-switcher" aria-label="视图模式切换">
+        <button class="mode-btn active" data-mode="dispatcher">🛠️ 计调操盘态（内部排程核价）</button>
+        <button class="mode-btn" data-mode="client">📱 客户专属提案态（线上实时 HTML）</button>
+        <button class="mode-btn" data-mode="product">🏪 标准产品画册态（对外微店）</button>
+      </nav>
+
+      <!-- 右侧工具组 -->
+      <div class="top-actions">
+        <div class="theme-dots" title="切换四套线上 HTML 主题">
+          <button class="theme-dot active" data-theme="forest" style="background:#2b5b44;" title="山野绿（品牌默认）"></button>
+          <button class="theme-dot" data-theme="aurora" style="background:#1d4ed8;" title="极光蓝"></button>
+          <button class="theme-dot" data-theme="sunset" style="background:#c2410c;" title="夕阳橙"></button>
+          <button class="theme-dot" data-theme="obsidian" style="background:#0f172a;" title="星空黑"></button>
+        </div>
+        <button class="btn-chip" id="btnHideSecrets">👁️ 隐藏底牌（当面谈单）</button>
+        <button class="btn-chip" id="btnMobileSim">📱 手机 H5 视口</button>
+        <button class="btn-chip" id="btnBridgeApi">🔌 原系统对接链路</button>
+        <button class="btn-primary" id="btnShareConfig">🔗 发布客户 HTML</button>
+      </div>
+    </header>
+
+    <!-- ==================== 驾驶舱核心实时仪表盘 (HUD) ==================== -->
+    <section class="cockpit-hud">
+      <div class="hud-title-block" id="hudTitleBlock"></div>
+      <div class="hud-gauges" id="hudGauges"></div>
+    </section>
+
+    <!-- ==================== 三栏主交互舞台 ==================== -->
+    <main class="cockpit-stage-wrap" id="stageWrap">
+      <div class="cockpit-stage" id="cockpitStage">
+        <!-- 左舱：动态空间地图轨迹 + 每日松紧度甘特仪表 -->
+        <aside class="col-map">
+          <div class="panel-header">
+            <div class="panel-title">🗺️ 上海空间动线与里程舱</div>
+            <div class="day-filter-pills" id="dayFilterPills"></div>
+          </div>
+          <div class="map-canvas-box">
+            <svg id="shanghaiMapSvg" class="map-svg" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid meet"></svg>
+            <div class="map-overlay-legend" id="mapLegendBar"></div>
+          </div>
+          <div class="rhythm-box" id="rhythmBox"></div>
+        </aside>
+
+        <!-- 中舱：可视化日程积木流 + 底部 AI 副驾 / 客户锁单栏 -->
+        <section class="col-timeline">
+          <div class="timeline-toolbar" id="timelineToolbar"></div>
+          <div class="timeline-scroll" id="timelineScroll"></div>
+          <div class="bottom-dock" id="bottomDock"></div>
+        </section>
+
+        <!-- 右舱：智能可视化换舱抽屉（支持关键词搜索 + 品类/优待筛选 + 顺路里程 + 实时差价） -->
+        <aside class="col-drawer">
+          <div class="panel-header">
+            <div class="panel-title" id="drawerTitle">⇄ 智能换舱</div>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <div class="day-filter-pills" id="drawerSortGroup"></div>
+              <button class="icon-btn" id="btnCloseDrawer" title="收起换舱抽屉">✕</button>
+            </div>
+          </div>
+          <div class="drawer-search-panel">
+            <div class="drawer-search-box">
+              <span style="font-size:12.5px;color:var(--text-muted);">🔍</span>
+              <input id="drawerSearchInput" class="drawer-search-input" type="text" placeholder="搜名称/区域/标签（如：豫园、东馆、自由、老人）" />
+              <button id="btnClearSearch" style="font-size:11px;color:var(--text-muted);display:none;" title="清空搜索">✕</button>
+            </div>
+            <div class="filter-chip-row" id="drawerTypeTabs"></div>
+            <div class="filter-chip-row" id="drawerAttrFilters"></div>
+          </div>
+          <div class="drawer-scroll" id="drawerScroll"></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- 通用弹窗（费用明细 / 客户HTML权限 / 原系统API回写快照） -->
+  <div class="modal-backdrop" id="genericModal">
+    <div class="modal-card">
+      <div class="panel-header" style="padding:14px 20px;">
+        <div class="panel-title" id="modalTitle" style="font-size:15px;"></div>
+        <button class="icon-btn" onclick="document.getElementById('genericModal').classList.remove('open')">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- 全局轻提示 -->
+  <div class="toast-box" id="toastBox"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

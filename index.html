@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="forest">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>和琢 · 智能旅行调度系统 | 旅行社计调提效与全流程协同平台</title>
+  <meta name="description" content="专为旅行社与旅游机构打造的智能计调得力助手。覆盖快速有效报价、联动核价、顺路最优餐厅推荐、行程进度看板、表单一键生成、散拼团管理、团账清晰与全社数据沉淀。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ==================== 顶部自适应毛玻璃导航栏 ==================== -->
+  <header class="site-topbar" id="siteTopbar" data-ui-slot="global-topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-mark" aria-label="和琢智能旅行调度系统首页">
+        <span class="brand-seal">和</span>
+        <span class="brand-text-wrap">
+          <span class="brand-title">智能旅行调度系统</span>
+          <span class="brand-domain">hezhuoai.com · 计调提效助手</span>
+        </span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="主导航">
+        <a href="#workflow-contrast" class="nav-link">痛点对比</a>
+        <a href="#core-capabilities" class="nav-link">八大核心能力</a>
+        <a href="#role-perspectives" class="nav-link">分角色价值</a>
+        <a href="#partner-onboarding" class="nav-link">机构与小程序入驻</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="theme-switch-btn" id="themeToggleBtn" type="button" title="切换山野晨光 / 深林夜航主题" aria-label="切换明暗主题">
+          <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <button class="btn btn-ghost" type="button" data-open-auth="login">立即登录</button>
+        <button class="btn btn-primary" type="button" data-open-auth="register">注册机构</button>
+      </div>
+    </div>
+    <div class="topbar-progress" id="topbarProgress"></div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 首屏 Hero：等高线动态画布 + 一个团的一生实时工作台 ==================== -->
+    <section class="hero-stage" data-ui-slot="hero-stage">
+      <canvas class="hero-topo-canvas" id="heroTopoCanvas" aria-hidden="true"></canvas>
+      <div class="hero-radial-glow" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <!-- 左栏：精准 B2B 计调价值主张 -->
+        <div class="hero-copy-col">
+          <div class="eyebrow-pill hero-stagger d1">
+            <span class="pulse-dot"></span>
+            <span>旅行社计调得力助手 · 提效，让经验沉淀为资产</span>
+          </div>
+
+          <h1 class="hero-headline hero-stagger d2">
+            同样的咨询量，<br />
+            <span class="hl-accent">报得更快、核得更准</span>，<br />
+            每个团一项不漏。
+          </h1>
+
+          <p class="hero-lead hero-stagger d3">
+            告别死磕 Excel、翻聊天记录与满桌便利贴。从<strong>调出客户历史快速报价、改一处全单联动核价、顺路线推荐最优餐厅</strong>，到<strong>一键出单派导游、行程进度看板与团账清晰关账</strong>——包团散拼一条线顺畅流转。
+          </p>
+
+          <div class="hero-cta-row hero-stagger d4">
+            <button class="btn btn-primary btn-lg" type="button" data-open-auth="register">
+              <span>免费注册旅游机构</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button class="btn btn-ghost btn-lg" type="button" id="replayLifecycleBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>重播「一个团的一生」流转</span>
+            </button>
+          </div>
+
+          <!-- 快·准·全·存 四维记忆锚点 -->
+          <div class="four-pillars-bar hero-stagger d5">
+            <div class="pillar-mini">
+              <div class="pillar-char-row">
+                <span class="pillar-char">快</span>
+                <span class="pillar-tag">报价 · 出单</span>
+              </div>
+              <div class="pillar-desc">调历史秒出方案，顺路排餐一步到位</div>
+            </div>
+            <div class="pillar-mini">
+              <div class="pillar-char-row">
+                <span class="pillar-char">准</span>
+                <span class="pillar-tag">核价 · 团账</span>
+              </div>
+              <div class="pillar-desc">改人数全单联动，账目清晰不漏结</div>
+            </div>
+            <div class="pillar-mini">
+              <div class="pillar-char-row">
+                <span class="pillar-char">全</span>
+                <span class="pillar-tag">进度看板</span>
+              </div>
+              <div class="pillar-desc">车酒餐景导订到哪步，一眼看清</div>
+            </div>
+            <div class="pillar-mini">
+              <div class="pillar-char-row">
+                <span class="pillar-char">存</span>
+                <span class="pillar-tag">数据沉淀</span>
+              </div>
+              <div class="pillar-desc">全社共享资源与偏好，老带新更轻松</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右栏：「一个团的一生」四阶段实时动态工作台橱窗 + 微信端同步伴随条 -->
+        <div class="hero-stagger d3">
+          <div class="workbench-showcase" id="heroWorkbench" data-ui-slot="hero-live-workbench">
+          <div class="wb-window-chrome">
+            <div class="wb-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="wb-tour-code tabular">
+              <span>团号 HZ-2026-0518 · 华东精品考察 4天3晚</span>
+              <span class="wb-live-badge">● 实时协同中</span>
+            </div>
+          </div>
+
+          <!-- 四阶段自动轮播切换栏 -->
+          <div class="wb-stage-tabs" role="tablist" aria-label="一个团的一生演示阶段">
+            <button class="wb-tab is-active" type="button" role="tab" aria-selected="true" data-wb-stage="0">
+              <span class="wb-tab-num">01 · 询单与核价</span>
+              <span class="wb-tab-label">快速报价联动</span>
+              <span class="wb-tab-progress"></span>
+            </button>
+            <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb-stage="1">
+              <span class="wb-tab-num">02 · 资源与排餐</span>
+              <span class="wb-tab-label">最优餐厅推荐</span>
+              <span class="wb-tab-progress"></span>
+            </button>
+            <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb-stage="2">
+              <span class="wb-tab-num">03 · 进度与派单</span>
+              <span class="wb-tab-label">看板与导游单</span>
+              <span class="wb-tab-progress"></span>
+            </button>
+            <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb-stage="3">
+              <span class="wb-tab-num">04 · 报账与复盘</span>
+              <span class="wb-tab-label">团账与数据沉淀</span>
+              <span class="wb-tab-progress"></span>
+            </button>
+          </div>
+
+          <!-- 动态舞台面板 -->
+          <div class="wb-viewport">
+            <!-- Panel 0: 快速报价 & 联动核价 -->
+            <div class="wb-panel is-active" data-wb-panel="0">
+              <div class="crm-memory-bar">
+                <div>
+                  <span class="crm-tag">📂 客户历史沉淀已调出：</span>
+                  <span>远航科技工会（第 3 次成团 · 偏好本帮清淡 · 四钻连住）</span>
+                </div>
+              </div>
+
+              <div class="quote-head-row">
+                <div style="font-size:13px;font-weight:700;">联动核价单（改一处，车酒门票自动重算）</div>
+                <div class="pax-stepper tabular">
+                  <span>出行人数：</span>
+                  <span class="pax-pill-jump" id="heroPaxBadge">28人 → 32人</span>
+                </div>
+              </div>
+
+              <div class="cost-lines tabular">
+                <div class="cost-line">
+                  <span class="cost-line-name">🚌 37座豪华大巴（4天包车）</span>
+                  <span class="cost-line-rule">按实际人数自动摊薄车费</span>
+                  <span class="cost-line-val" id="heroBusCost">¥144 / 人</span>
+                </div>
+                <div class="cost-line">
+                  <span class="cost-line-name">🏨 外滩四钻酒店 × 3晚连住</span>
+                  <span class="cost-line-rule" id="heroRoomRule">16 间标间 · 协议价直调</span>
+                  <span class="cost-line-val">¥780 / 人</span>
+                </div>
+                <div class="cost-line">
+                  <span class="cost-line-name">🎟️ 景点联票 + 团队正餐 × 6顿</span>
+                  <span class="cost-line-rule">成人28 + 老人优惠4 自动拆分</span>
+                  <span class="cost-line-val" id="heroTicketCost">¥645 / 人</span>
+                </div>
+              </div>
+
+              <div class="quote-summary-footer tabular">
+                <div>
+                  <div style="font-size:11.5px;color:rgba(255,255,255,0.7);">整团建议对外报价（含预计团毛利 <span id="heroMarginText">¥11,520</span>）</div>
+                  <div class="quote-total-num" id="heroTotalQuote">¥61,728 <span style="font-size:12.5px;font-weight:500;color:rgba(255,255,255,0.78);">（¥1,929/人）</span></div>
+                </div>
+                <div class="quote-action-tag">
+                  <span>✓ 一键生成标准报价单</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 1: 顺路排程 & 最优餐厅推荐 -->
+            <div class="wb-panel" data-wb-panel="1">
+              <div class="route-map-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;">
+                  <strong style="color:var(--brand-primary);">🗺️ D2 行程动线排餐预览（自然博物馆 → 外滩 → 陆家嘴）</strong>
+                  <span style="color:var(--text-muted);" class="tabular">餐标：¥80 / 人 · 32人</span>
+                </div>
+                <svg class="route-svg" viewBox="0 0 480 150" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="480" height="150" rx="10" fill="var(--brand-tint)" />
+                  <!-- 黄浦江示意水系 -->
+                  <path d="M 305 0 C 292 48, 326 95, 295 150 L 332 150 C 362 95, 328 48, 340 0 Z" fill="rgba(56, 189, 248, 0.22)" />
+                  <!-- 顺路轨迹曲线 -->
+                  <path d="M 58 106 C 132 42, 205 56, 256 76 C 308 96, 368 62, 424 44" fill="none" stroke="var(--brand-primary)" stroke-width="3" class="route-path-anim" />
+                  <!-- 节点 1：上午景区 -->
+                  <circle cx="58" cy="106" r="7" fill="var(--brand-primary)" />
+                  <text x="24" y="130" font-size="12" font-weight="700" fill="var(--text-primary)">11:30 自然博物馆</text>
+                  <!-- 节点 2：最优推荐餐厅（脉冲高亮） -->
+                  <circle cx="256" cy="76" r="15" fill="rgba(217, 119, 6, 0.22)">
+                    <animate attributeName="r" values="11;19;11" dur="2.2s" repeatCount="indefinite" />
+                  </circle>
+                  <circle cx="256" cy="76" r="8" fill="var(--dispatch-amber)" stroke="#fff" stroke-width="2" />
+                  <rect x="186" y="24" width="142" height="28" rx="7" fill="var(--surface-card)" stroke="var(--dispatch-amber)" stroke-width="1.5" />
+                  <text x="196" y="42" font-size="12" font-weight="800" fill="var(--dispatch-amber)">★ 最优顺路：老吉士餐厅</text>
+                  <!-- 节点 3：下午景区 -->
+                  <circle cx="424" cy="44" r="7" fill="var(--brand-primary)" />
+                  <text x="364" y="72" font-size="12" font-weight="700" fill="var(--text-primary)">14:00 陆家嘴滨江</text>
+                </svg>
+              </div>
+
+              <div class="rest-reco-box">
+                <div>
+                  <span class="rest-badge">按餐标 · 顺路线自动推荐当天最优餐厅</span>
+                  <div style="font-size:14px;font-weight:800;">老吉士海派私房菜（外滩源合作店）</div>
+                  <div style="font-size:12px;color:var(--text-muted);">距上午景点仅 8 分钟车程 · 门口可停 37 座大巴 · 历史带团好评 19 次</div>
+                </div>
+                <span class="kb-pill-ok" style="padding:5px 10px;white-space:nowrap;">已锁 4 桌团队餐</span>
+              </div>
+            </div>
+
+            <!-- Panel 2: 行程进度看板 & 一键派导游 -->
+            <div class="wb-panel" data-wb-panel="2">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;">
+                <span style="font-size:13px;font-weight:700;">📋 行程进度看板（每个团订到哪一步，一眼看清）</span>
+                <span class="kb-pill-ok tabular">6 / 6 项全部落实 · 0 漏项</span>
+              </div>
+
+              <div class="kanban-matrix">
+                <div class="kb-cell is-done">
+                  <div class="kb-cell-top"><span>🏨 酒店用房</span><span class="kb-pill-ok">已订妥</span></div>
+                  <div class="kb-cell-sub">外滩四钻 16 间标间连住</div>
+                </div>
+                <div class="kb-cell is-done">
+                  <div class="kb-cell-top"><span>🚌 旅游车队</span><span class="kb-pill-ok">已派车</span></div>
+                  <div class="kb-cell-sub">沪A·88291 陈师傅 37座</div>
+                </div>
+                <div class="kb-cell is-done">
+                  <div class="kb-cell-top"><span>🍽️ 全程餐饮</span><span class="kb-pill-ok">已确认</span></div>
+                  <div class="kb-cell-sub">6 顿正餐餐标菜单已核</div>
+                </div>
+                <div class="kb-cell is-done">
+                  <div class="kb-cell-top"><span>🎟️ 景区门票</span><span class="kb-pill-ok">已出票</span></div>
+                  <div class="kb-cell-sub">实名名单分票种已锁定</div>
+                </div>
+                <div class="kb-cell is-done">
+                  <div class="kb-cell-top"><span>🚩 带团导游</span><span class="kb-pill-ok">已接单</span></div>
+                  <div class="kb-cell-sub">金牌导游 林悦（小程序确认）</div>
+                </div>
+                <div class="kb-cell is-done">
+                  <div class="kb-cell-top"><span>📄 标准表单</span><span class="kb-pill-ok">已生成</span></div>
+                  <div class="kb-cell-sub">导游任务单 / 出团通知书</div>
+                </div>
+              </div>
+
+              <div class="guide-dispatch-strip">
+                <div style="font-size:12.5px;">
+                  <strong style="color:var(--brand-primary);">表单一键生成并直达导游：</strong>
+                  <span>标准化《导游任务单》已同步至林导微信小程序，交接一步到位。</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: 团账清晰 & 数据沉淀 -->
+            <div class="wb-panel" data-wb-panel="3">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;">
+                <span style="font-size:13px;font-weight:700;">📒 单团账目汇总（应收应付、导游报账一目了然）</span>
+                <span class="kb-pill-ok">账目不漏结 · 已关账</span>
+              </div>
+
+              <div class="ledger-grid tabular">
+                <div class="ledger-stat">
+                  <div class="ledger-label">团款应收合计</div>
+                  <div class="ledger-val">¥61,728</div>
+                  <div style="font-size:11px;color:var(--status-ok);margin-top:2px;">合同款项记录清晰</div>
+                </div>
+                <div class="ledger-stat">
+                  <div class="ledger-label">车酒餐景应付 & 导游报账</div>
+                  <div class="ledger-val">¥50,208</div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">导游小程序报账单已核</div>
+                </div>
+                <div class="ledger-stat">
+                  <div class="ledger-label">本团核算毛利</div>
+                  <div class="ledger-val" style="color:var(--brand-primary);">¥11,520</div>
+                  <div style="font-size:11px;color:var(--dispatch-amber);margin-top:2px;">毛利率 18.7%</div>
+                </div>
+              </div>
+
+              <div class="vault-chips-box">
+                <div style="font-size:12.5px;font-weight:700;color:var(--text-primary);">
+                  🏛️ 完团自动沉淀进公司经验库（老带新直接复用，持续跟进客户）：
+                </div>
+                <div class="vault-chip-row">
+                  <span class="vault-chip">+ 华东4日政企精品线模板</span>
+                  <span class="vault-chip">+ 老吉士团队用餐履约记录</span>
+                  <span class="vault-chip">+ 远航科技第3次出行偏好归档</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          </div>
+
+          <!-- 下方联动微信小程序实时同步伴随卡（零遮挡 + 左右列视觉底边平衡） -->
+          <div class="floating-mp-card" id="floatingMpCard" aria-live="polite">
+            <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+              <div class="mp-icon-badge">微</div>
+              <div style="min-width:0;">
+                <div style="font-size:12px;font-weight:800;color:var(--brand-primary);" id="mpFloatRole">顾问端微信小程序 · 实时同步</div>
+                <div style="font-size:12.5px;color:var(--text-secondary);" id="mpFloatMsg">已同步调出客户 3 次历史偏好与报价单</div>
+              </div>
+            </div>
+            <span class="kb-pill-ok" style="white-space:nowrap;flex-shrink:0;">双端同频</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第二屏：痛点对比交互区（彻底告别死白区） ==================== -->
+    <section class="page-section is-alt" id="workflow-contrast" data-ui-slot="pain-contrast">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">日常作业方式升级</span>
+          <h2 class="section-title">不是替代计调，而是把计调从繁琐事务里解放出来</h2>
+          <p class="section-subtitle">点击切换下方视角，直观对比传统「Excel + 聊天记录 + 便利贴」与和琢系统的日常作业差异。</p>
+        </div>
+
+        <div class="contrast-switch-wrap" data-reveal>
+          <div class="contrast-segmented" role="tablist" aria-label="作业方式对比切换">
+            <button class="seg-btn is-active" type="button" data-contrast-mode="hezhuo">✨ 使用和琢计调系统（从容提效）</button>
+            <button class="seg-btn" type="button" data-contrast-mode="legacy">🗂️ 传统手工作业（手忙脚乱）</button>
+          </div>
+        </div>
+
+        <div class="contrast-cards-grid" id="contrastCardsGrid" data-reveal>
+          <!-- JS 动态渲染并带有平滑过渡，同时提供首屏静态默认值确保零空白 -->
+          <article class="contrast-card">
+            <div class="contrast-scene-tag">
+              <span>场景 01 · 客户来电询价</span>
+              <span class="contrast-state-pill is-new">秒级响应</span>
+            </div>
+            <h3>调出历史记录，3 分钟出专业报价</h3>
+            <p>老客户来过几次、常去哪、餐宿偏好一查便知；直接套用沉淀线路微调，包团散拼都能快速给出有效报价。</p>
+          </article>
+
+          <article class="contrast-card">
+            <div class="contrast-scene-tag">
+              <span>场景 02 · 临时改人数改规格</span>
+              <span class="contrast-state-pill is-new">零算错率</span>
+            </div>
+            <h3>改一处全单联动，核价不怕改错</h3>
+            <p>人数从 28 改 32、或增减一晚酒店，车费分摊、用房数、分票种门票成本实时联动重算，彻底告别 Excel 公式串行。</p>
+          </article>
+
+          <article class="contrast-card">
+            <div class="contrast-scene-tag">
+              <span>场景 03 · 订资源排餐与跟进度</span>
+              <span class="contrast-state-pill is-new">一项不漏</span>
+            </div>
+            <h3>顺路推荐最优餐厅，进度看板全局可视</h3>
+            <p>按餐标与当日路线自动推荐最优餐厅；车、酒、餐、景、导游订到哪一步看板红绿分明，旺季多团并行也不漏订。</p>
+          </article>
+
+          <article class="contrast-card">
+            <div class="contrast-scene-tag">
+              <span>场景 04 · 交接出团与报账复盘</span>
+              <span class="contrast-state-pill is-new">资产沉淀</span>
+            </div>
+            <h3>一键出单派导游，团账清晰经验留存</h3>
+            <p>一键生成标准化导游任务单直发小程序；导游报账、应收应付、关账一目了然，全部资源合作记录留在公司系统里。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第三屏：八大核心能力 Bento 矩阵（含实时核价体验器） ==================== -->
+    <section class="page-section" id="core-capabilities" data-ui-slot="bento-capabilities">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">快 · 准 · 全 · 存</span>
+          <h2 class="section-title">围绕「一个团的一生」，打磨 8 项真正常用的计调硬功夫</h2>
+          <p class="section-subtitle">不堆砌花哨概念，每一项功能都瞄准旅行社每天高频发生的报价、核价、排餐、派单与团账场景。</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Bento 1 (7 cols): 核价快准 + 快速有效报价（带实时拖动核价沙盒） -->
+          <article class="bento-card span-7" data-reveal>
+            <div>
+              <span class="bento-pillar-badge">准 + 快 · 核心卖点 #2 & #3</span>
+              <h3>快速有效报价 & 联动核价：不用死磕 Excel，改人数全单秒级重算</h3>
+              <p>同样的咨询量，报得更快才能成交更多。在下方直接拖动滑块试试：调整成团人数，系统自动重算大巴分摊、标间用房与整团建议报价。</p>
+            </div>
+
+            <div class="live-calc-box tabular">
+              <div class="calc-slider-row">
+                <label for="bentoPaxRange" style="font-size:13px;font-weight:700;">👉 拖动体验成团人数变化：</label>
+                <input id="bentoPaxRange" class="calc-range" type="range" min="16" max="46" step="2" value="32" />
+                <span class="pax-pill-jump" id="bentoPaxReadout" style="font-size:13.5px;">32 人精品团</span>
+              </div>
+              <div class="calc-metrics-row">
+                <div class="calc-metric-item">
+                  <span>大巴车费人均分摊</span>
+                  <strong id="bentoBusPerPax">¥144 / 人</strong>
+                </div>
+                <div class="calc-metric-item">
+                  <span>自动匹配标间 / 人均成本</span>
+                  <strong id="bentoCostPerPax">16间 · ¥1,569</strong>
+                </div>
+                <div class="calc-metric-item">
+                  <span>建议对外整团总报价</span>
+                  <strong id="bentoTotalPrice">¥61,728</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 2 (5 cols): 数据沉淀 -->
+          <article class="bento-card span-5" data-reveal>
+            <div>
+              <span class="bento-pillar-badge">存 · 核心卖点 #1</span>
+              <h3>数据沉淀：经验存进系统，全公司共享</h3>
+              <p>把分散在个人脑子和聊天记录里的资源、客户与经营数据沉淀下来——<strong>老带新省时省力、老板看清热门高毛利方向、老客户持续跟进</strong>。</p>
+            </div>
+            <div class="mini-vault-stack">
+              <div class="vault-row-item">
+                <span><strong>资源库</strong> · 车/酒/餐/景/导游联系人与合作记录</span>
+                <span class="kb-pill-ok">全社共享</span>
+              </div>
+              <div class="vault-row-item">
+                <span><strong>客户库</strong> · 咨询记录、来过几次、路线餐饮偏好</span>
+                <span class="kb-pill-ok">来电即调</span>
+              </div>
+              <div class="vault-row-item">
+                <span><strong>经营面</strong> · 热门线路趋势、季节需求、单线利润</span>
+                <span class="kb-pill-ok">辅助定方向</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 3 (4 cols): 最优餐厅推荐 -->
+          <article class="bento-card" data-reveal>
+            <div>
+              <span class="bento-pillar-badge is-amber">快 · 核心卖点 #8</span>
+              <h3>最优餐厅推荐</h3>
+              <p>排团找餐不再到处翻通讯录打听。<strong>按餐标、顺路线，自动推荐当天最优餐厅</strong>，兼顾顺路省时、大巴停车与历史团队用餐口碑。</p>
+            </div>
+            <div class="mini-doc-pills">
+              <span class="doc-pill">💰 严格匹配人均餐标</span>
+              <span class="doc-pill">🧭 顺应上下午景点路线</span>
+            </div>
+          </article>
+
+          <!-- Bento 4 (4 cols): 行程进度看板 -->
+          <article class="bento-card" data-reveal>
+            <div>
+              <span class="bento-pillar-badge">全 · 核心卖点 #5</span>
+              <h3>行程进度看板</h3>
+              <p>每个团的车、酒、餐、门票、导游订到哪一步，在看板上一眼看清、一项不漏。旺季手里同时操盘十几个团也能井井有条。</p>
+            </div>
+            <div class="mini-doc-pills">
+              <span class="doc-pill" style="border-color:rgba(5,150,105,0.4);color:var(--status-ok);">● 酒店已订</span>
+              <span class="doc-pill" style="border-color:rgba(5,150,105,0.4);color:var(--status-ok);">● 车队已派</span>
+              <span class="doc-pill" style="border-color:rgba(217,119,6,0.4);color:var(--dispatch-amber);">● 门票待锁</span>
+            </div>
+          </article>
+
+          <!-- Bento 5 (4 cols): 表单一键生成 -->
+          <article class="bento-card" data-reveal>
+            <div>
+              <span class="bento-pillar-badge">快 · 核心卖点 #4</span>
+              <h3>表单一键生成</h3>
+              <p>排好行程核完价，出单又快又标准。客户报价单、出团通知书、导游任务单一键生成，同步交接给导游一步到位，不再重复手抄复制。</p>
+            </div>
+            <div class="mini-doc-pills">
+              <span class="doc-pill">📄 客户报价单</span>
+              <span class="doc-pill">📋 导游任务单</span>
+            </div>
+          </article>
+
+          <!-- Bento 6 (6 cols): 团账清晰 -->
+          <article class="bento-card span-6" data-reveal>
+            <div>
+              <span class="bento-pillar-badge">准 · 核心卖点 #6</span>
+              <h3>团账清晰：应收应付、导游报账、关账一目了然</h3>
+              <p>每个团收支到哪一步、车酒餐景各项应付多少、导游随团报账是否核对完毕，笔笔清楚留痕，确保每个团<strong>账目不漏结、及时关账</strong>。</p>
+            </div>
+            <div class="vault-row-item tabular">
+              <span>单团状态：应收已核 · 供应商应付 6 项齐备 · 导游报账已审</span>
+              <span class="kb-pill-ok">✓ 已关账</span>
+            </div>
+          </article>
+
+          <!-- Bento 7 (6 cols): 散拼团管理 -->
+          <article class="bento-card span-6" data-reveal>
+            <div>
+              <span class="bento-pillar-badge is-amber">全链路 · 核心卖点 #7</span>
+              <h3>包团散拼都能管：散拼团从建团收客到派单一条线</h3>
+              <p>不仅定制包团顺手，零散客人也能快速拼成班次。实时掌握班期余位、各渠道报名订单汇总，成团后直接衔接排车派导游。</p>
+            </div>
+            <div class="fit-group-bar tabular">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;">
+                <span>周末江南水乡散拼班期（05-23 发班）</span>
+                <span style="color:var(--brand-primary);">已收 28 / 32 位 · 已达发班线</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill"></div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第四屏：四大角色视角切换 ==================== -->
+    <section class="page-section is-alt" id="role-perspectives" data-ui-slot="role-perspectives">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">分角色价值实感</span>
+          <h2 class="section-title">老板看全局与沉淀，计调省心不背锅，导游接单更清楚</h2>
+          <p class="section-subtitle">同一套系统，照顾到旅行社业务链条上每一个人的真实工作痛点。</p>
+        </div>
+
+        <div class="role-tabs-bar" role="tablist" aria-label="角色视角切换" data-reveal>
+          <button class="role-tab-btn is-active" type="button" data-role-key="boss">👔 旅行社老板 / 负责人</button>
+          <button class="role-tab-btn" type="button" data-role-key="dispatcher">🛠️ 资深计调</button>
+          <button class="role-tab-btn" type="button" data-role-key="newbie">🌱 新入职计调</button>
+          <button class="role-tab-btn" type="button" data-role-key="guide">🚩 带团导游 & 销售顾问</button>
+        </div>
+
+        <div class="role-stage-card" id="roleStageCard" data-reveal>
+          <div>
+            <h3 class="role-quote-title" id="roleQuoteTitle">“经验留在公司里，每个团的利润和热门线路方向一清二楚。”</h3>
+            <ul class="role-points-list" id="rolePointsList">
+              <li><span class="check-circle">✓</span><span><strong>同样的咨询量成交更多：</strong>报价响应更快更专业，抓住黄金跟单窗口。</span></li>
+              <li><span class="check-circle">✓</span><span><strong>团账清晰不糊涂：</strong>每个团应收应付、导游报账与关账状态随时可查，账目不漏结。</span></li>
+              <li><span class="check-circle">✓</span><span><strong>资源与客户全社沉淀：</strong>优质车酒餐合作记录与客户偏好存进系统，辅助判断下季主推方向。</span></li>
+            </ul>
+          </div>
+          <div class="role-highlight-panel">
+            <div class="role-highlight-kicker" id="roleMetricKicker">经营视角核心收益</div>
+            <div class="role-highlight-metric" id="roleMetricValue">快 · 准 · 全 · 存</div>
+            <p class="role-highlight-note" id="roleMetricNote">把个人零散经验转化为机构可持续复用的数字资产，老带新更快上手，旺季扩单更有底气。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第五屏：机构入驻与微信小程序双端协同 ==================== -->
+    <section class="page-section" id="partner-onboarding" data-ui-slot="partner-onboarding">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">PC 工作台 × 微信小程序协同</span>
+          <h2 class="section-title">机构在电脑端高效操盘，导游与顾问在微信端轻装协同</h2>
+          <p class="section-subtitle">分工清晰、权限分明：旅游机构在 PC 端注册开通管理后台，导游与顾问通过各自专属微信小程序便捷接入。</p>
+        </div>
+
+        <div class="onboarding-grid">
+          <!-- 左卡：PC 机构注册主转化卡 -->
+          <div class="onboard-card is-primary-agency" data-reveal>
+            <div>
+              <span class="recommend-ribbon">PC 端主入口</span>
+              <div class="onboard-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M13 8h4"/><path d="M13 12h4"/><path d="M13 16h4"/></svg>
+              </div>
+              <h3>旅游机构管理工作台</h3>
+              <p class="onboard-desc">注册您的旅行社 / 旅游机构账号，开启全流程计调提效、供应商资源沉淀与多团协同管理。</p>
+              <ul class="onboard-list">
+                <li><span class="check-circle">✓</span><span>专属机构管理后台与团队成员角色权限配置</span></li>
+                <li><span class="check-circle">✓</span><span>快速报价、联动核价、顺路最优排餐与进度看板</span></li>
+                <li><span class="check-circle">✓</span><span>包团与散拼团全流程管理、标准表单一键生成</span></li>
+                <li><span class="check-circle">✓</span><span>单团应收应付、导游报账核对与团账清晰关账</span></li>
+              </ul>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <button class="btn btn-primary btn-lg" style="flex:1;" type="button" data-open-auth="register">立即注册机构账号</button>
+              <button class="btn btn-ghost btn-lg" type="button" data-open-auth="login">已有机构登录</button>
+            </div>
+          </div>
+
+          <!-- 右卡：微信端双角色说明卡（清晰克制，不抢主按钮且消除假按钮歧义） -->
+          <div class="onboard-card" data-reveal>
+            <div>
+              <div class="onboard-icon-box is-wechat">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <h3>微信端移动角色（导游 & 顾问）</h3>
+              <p class="onboard-desc">导游与旅游顾问无需在电脑端繁琐注册，直接通过各自对应的微信小程序授权即可协同作业。</p>
+              <ul class="onboard-list">
+                <li><span class="check-circle">✓</span><span><strong>带团导游：</strong>由机构或业务关系配置，手机随时查收标准任务单与提交随团报账</span></li>
+                <li><span class="check-circle">✓</span><span><strong>旅游顾问：</strong>凭机构专属邀请码绑定（适用于已开通顾问模式的旅游机构）</span></li>
+                <li><span class="check-circle">✓</span><span><strong>共享资源：</strong>车队、酒店、餐厅、景区供应商作为共享业务资源统一维护调用</span></li>
+              </ul>
+            </div>
+
+            <div class="mp-role-pair">
+              <div class="mp-mini-box">
+                <strong>🚩 导游端小程序</strong>
+                <span>微信搜索对应导游端小程序，手机号授权即可接单报账</span>
+              </div>
+              <div class="mp-mini-box">
+                <strong>💼 顾问端小程序</strong>
+                <span>获取所属机构专属邀请码后，在微信小程序内一键绑定</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 页脚 Footer：完整 B2B 信任背书 ==================== -->
+  <footer class="site-footer" data-ui-slot="global-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="brand-mark" style="color:#ffffff;">
+            <span class="brand-seal">和</span>
+            <span class="brand-text-wrap">
+              <span class="brand-title" style="color:#ffffff;">和琢 · 智能旅行调度系统</span>
+              <span class="brand-domain" style="color:rgba(255,255,255,0.55);">www.hezhuoai.com</span>
+            </span>
+          </div>
+          <p class="footer-brand-desc">
+            专注旅行社计调提效与业务经验沉淀。让每一次询单报价更快更准，让每一个团期的车酒餐景导游协同井然有序。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>核心功能</h4>
+          <ul>
+            <li><a href="#core-capabilities">快速报价与联动核价</a></li>
+            <li><a href="#core-capabilities">顺路最优餐厅推荐</a></li>
+            <li><a href="#core-capabilities">行程进度看板与一键出单</a></li>
+            <li><a href="#core-capabilities">散拼团管理与团账关账</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>多端入口</h4>
+          <ul>
+            <li><button type="button" data-open-auth="login">PC 机构工作台登录</button></li>
+            <li><button type="button" data-open-auth="register">新旅游机构注册开通</button></li>
+            <li><a href="#partner-onboarding">导游端微信小程序说明</a></li>
+            <li><a href="#partner-onboarding">顾问端邀请码绑定说明</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>价值主张</h4>
+          <ul>
+            <li><a href="#workflow-contrast">传统作业 vs 系统提效</a></li>
+            <li><a href="#role-perspectives">旅行社老板视角</a></li>
+            <li><a href="#role-perspectives">资深与新人计调视角</a></li>
+            <li><a href="./cockpit-demo/index.html">方案交互驾驶舱原型 ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 和琢智能旅行调度系统 (hezhuoai.com) · 计调的得力助手</span>
+        <span>提效 · 快报价 · 准核价 · 全看板 · 存经验</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 一体化机构登录 / 注册抽屉弹窗（适配 /login 与 / 同页路由） ==================== -->
+  <div class="auth-modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-modal-card">
+      <div class="auth-modal-head">
+        <div class="brand-mark">
+          <span class="brand-seal" style="width:30px;height:30px;font-size:14px;">和</span>
+          <strong id="authModalTitle" style="font-size:16px;">机构工作台通行证</strong>
+        </div>
+        <button class="theme-switch-btn" type="button" id="closeAuthModalBtn" aria-label="关闭弹窗">✕</button>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab-btn is-active" type="button" data-auth-tab="login">机构账号登录</button>
+        <button class="auth-tab-btn" type="button" data-auth-tab="register">注册新旅游机构</button>
+      </div>
+
+      <!-- 登录表单 -->
+      <form id="authLoginForm" onsubmit="return false;">
+        <div class="form-field">
+          <label for="loginAccount">机构账号 / 手机号</label>
+          <input id="loginAccount" class="form-input" type="text" placeholder="请输入机构管理员或计调手机号" autocomplete="username" />
+        </div>
+        <div class="form-field">
+          <label for="loginPassword">登录密码</label>
+          <input id="loginPassword" class="form-input" type="password" placeholder="请输入登录密码" autocomplete="current-password" />
+        </div>
+        <button class="btn btn-primary btn-lg" style="width:100%;margin-top:6px;" type="submit" id="mockLoginSubmit">
+          进入智能旅行调度工作台 (/workspace)
+        </button>
+        <p style="font-size:12px;color:var(--text-muted);text-align:center;margin-top:12px;">
+          注：导游与顾问请直接在对应微信小程序内授权登录
+        </p>
+      </form>
+
+      <!-- 注册表单 -->
+      <form id="authRegisterForm" style="display:none;" onsubmit="return false;">
+        <div class="form-field">
+          <label for="regAgencyName">旅行社 / 旅游机构名称</label>
+          <input id="regAgencyName" class="form-input" type="text" placeholder="例如：上海和琢国际旅行社有限公司" />
+        </div>
+        <div class="form-field">
+          <label for="regContactPhone">负责人手机号</label>
+          <input id="regContactPhone" class="form-input" type="tel" placeholder="用于开通机构主账号与接收通知" />
+        </div>
+        <div class="form-field">
+          <label for="regPassword">设置登录密码</label>
+          <input id="regPassword" class="form-input" type="password" placeholder="请设置 8 位以上安全密码" />
+        </div>
+        <button class="btn btn-primary btn-lg" style="width:100%;margin-top:6px;" type="submit" id="mockRegSubmit">
+          立即创建机构工作台
+        </button>
+      </form>
+
+      <div id="authFeedbackBanner" style="display:none;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--status-ok-soft);color:var(--status-ok);font-size:12.5px;font-weight:600;text-align:center;"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
