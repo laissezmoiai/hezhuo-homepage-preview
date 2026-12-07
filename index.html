@@ -1,281 +1,255 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="forest">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>智能旅行调度系统 | hezhuoai.com</title>
-  <meta name="description" content="和琢智能旅行调度系统 — 连接旅游机构后台、共享供应商资源与微信导游/顾问端的一体化日常调度工作台。" />
+  <title>和琢 · 智能旅行调度系统 | hezhuoai.com</title>
+  <meta name="description" content="和琢智能旅行调度系统 — 连接旅游机构管理后台、车酒餐景共享资源与微信导游/顾问端的一体化调度中枢。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- ==================== 极简顶栏 ==================== -->
+  <!-- ==================== 悬浮空间顶栏 ==================== -->
   <header class="site-topbar" id="siteTopbar">
     <div class="container topbar-inner">
-      <a href="#top" class="brand-mark" aria-label="智能旅行调度系统">
+      <a href="#top" class="brand-mark" aria-label="和琢智能旅行调度系统">
         <span class="brand-seal">和</span>
-        <span class="brand-name">智能旅行调度系统</span>
+        <span class="brand-meta">
+          <span class="brand-name">智能旅行调度系统</span>
+          <span class="brand-sub">HEZHUO DISPATCH OS</span>
+        </span>
       </a>
 
-      <div class="topbar-right">
-        <a href="#overview" class="topbar-link">平台概览</a>
-        <a href="#endpoints" class="topbar-link">多端接入</a>
-        <button class="icon-pill-btn" id="themeToggleBtn" type="button" title="切换明暗外观" aria-label="切换明暗外观">
-          <svg id="iconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg id="iconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-        </button>
-      </div>
+      <nav class="topbar-nav" aria-label="主导航">
+        <a href="#overview" class="topbar-link">核心底座</a>
+        <a href="#endpoints" class="topbar-link">多端协同</a>
+      </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- ==================== 首屏：日常工作入口（左静谧动态图景 + 右直达登录） ==================== -->
-    <section class="portal-hero">
-      <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
-      <div class="ambient-glow" aria-hidden="true"></div>
+    <!-- ==================== 首屏：WebGL2 物理光线步进山河航迹巨幕 + 空间玻璃直登舱 ==================== -->
+    <section class="cinema-hero">
+      <canvas class="webgl-stage" id="webglStage" aria-hidden="true"></canvas>
+      <div class="cinema-left-scrim" aria-hidden="true"></div>
+      <div class="cinema-horizon-fade" aria-hidden="true"></div>
 
-      <div class="container portal-grid">
-        <!-- 左栏：克制留白 + 静谧协同轨道动效 -->
-        <div class="portal-intro">
-          <div class="status-whisper fade-up d1">
-            <span class="gentle-dot"></span>
-            <span>和琢 · 旅行社日常调度工作台</span>
+      <div class="container hero-layout">
+        <!-- 左栏：极简大器留白 + 实时物理天光控制器 -->
+        <div class="hero-vista-copy">
+          <div class="luxury-kicker hero-enter d1">
+            <span class="kicker-line"></span>
+            <span>HEZHUO · INTELLIGENT TRAVEL DISPATCH</span>
           </div>
 
-          <h1 class="portal-title fade-up d2">
-            让每一次团期调度，<br />
-            从容井然。
+          <h1 class="hero-grand-title hero-enter d2">
+            山河万里，<br />
+            调度从容。
           </h1>
 
-          <p class="portal-subtitle fade-up d2">
-            连接机构管理后台、车酒餐景共享资源与微信导游 / 顾问端，让排团、派单与团账归档在同一处顺畅流转。
+          <p class="hero-poised-desc hero-enter d2">
+            连接旅游机构管理后台、车酒餐景共享资源与微信导游 / 顾问端的一体化日常调度中枢。
           </p>
 
-          <!-- 极简动态协同图景（纯视觉呼吸节奏，不堆文字） -->
-          <div class="harmony-orbit-card fade-up d3" aria-hidden="true">
-            <svg class="orbit-svg" viewBox="0 0 460 138" xmlns="http://www.w3.org/2000/svg">
-              <!-- 柔和流转连线 -->
-              <path d="M 54 74 C 122 28, 174 28, 230 74 C 286 120, 338 120, 406 74" fill="none" stroke="var(--border-card)" stroke-width="2" />
-              <path d="M 54 74 C 122 28, 174 28, 230 74 C 286 120, 338 120, 406 74" fill="none" stroke="var(--brand)" stroke-width="2.2" class="flow-dash" />
-
-              <!-- 沿轨迹巡航的柔和光点 -->
-              <circle r="4.5" fill="var(--accent-amber)">
-                <animateMotion dur="7.5s" repeatCount="indefinite" path="M 54 74 C 122 28, 174 28, 230 74 C 286 120, 338 120, 406 74" />
-              </circle>
-
-              <!-- 节点 1：团期调度 -->
-              <g transform="translate(54, 74)">
-                <circle r="22" fill="var(--brand-tint)" stroke="var(--border-card)" stroke-width="1.2" />
-                <circle r="6" fill="var(--brand)" />
-                <text x="0" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-secondary)">团期排程</text>
-              </g>
-
-              <!-- 节点 2：共享资源（中心呼吸脉动） -->
-              <g transform="translate(230, 74)">
-                <circle r="28" fill="var(--brand-soft)" opacity="0.55">
-                  <animate attributeName="r" values="24;31;24" dur="4s" repeatCount="indefinite" />
-                </circle>
-                <circle r="21" fill="var(--bg-card)" stroke="var(--brand)" stroke-width="1.8" />
-                <circle r="6.5" fill="var(--brand)" />
-                <text x="0" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">车酒餐景资源</text>
-              </g>
-
-              <!-- 节点 3：微端协同 -->
-              <g transform="translate(406, 74)">
-                <circle r="22" fill="var(--brand-tint)" stroke="var(--border-card)" stroke-width="1.2" />
-                <circle r="6" fill="#07c160" />
-                <text x="0" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-secondary)">微信导游 / 顾问</text>
-              </g>
-            </svg>
-
-            <div class="orbit-caption-row">
-              <span>PC 机构端 × 微信小程序实时协同</span>
-              <span class="live-stage-pill" id="liveStageWhisper">● 行程进度与派单同步</span>
+          <!-- 实时物理天光切换（驱动 WebGL2 太阳天体角度、瑞利/米氏大气散射与体积云海） -->
+          <div class="celestial-bar hero-enter d3">
+            <span class="celestial-label">实时物理天光与航迹渲染 · 移动鼠标感受景深视差</span>
+            <div class="celestial-pills" role="tablist" aria-label="实时物理天光切换">
+              <button class="sky-btn is-active" type="button" role="tab" aria-selected="true" data-sky-preset="dawn">
+                <span class="sky-dot is-dawn"></span>
+                <span>破晓金峦</span>
+              </button>
+              <button class="sky-btn" type="button" role="tab" aria-selected="false" data-sky-preset="dusk">
+                <span class="sky-dot is-dusk"></span>
+                <span>暮色霞蔚</span>
+              </button>
+              <button class="sky-btn" type="button" role="tab" aria-selected="false" data-sky-preset="night">
+                <span class="sky-dot is-night"></span>
+                <span>星河夜航</span>
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- 右栏：打开即登录的工作台卡片 -->
-        <div class="auth-portal-card fade-up d2" id="authCard">
-          <div class="auth-card-header">
+        <!-- 右栏：打开即登录的黑金磨砂空间玻璃舱 -->
+        <div class="spatial-auth-capsule hero-enter d2" id="authCapsule">
+          <div class="capsule-header">
             <h2 id="authHeading">登录工作台</h2>
-            <p id="authSubheading">输入旅游机构账号，进入今日调度作业</p>
+            <p id="authSubheading">输入旅游机构账号，开启今日调度作业</p>
           </div>
 
-          <div class="auth-mode-tabs" role="tablist" aria-label="登录或注册切换">
-            <button class="auth-mode-btn is-active" type="button" role="tab" aria-selected="true" data-mode-tab="login">账号登录</button>
-            <button class="auth-mode-btn" type="button" role="tab" aria-selected="false" data-mode-tab="register">注册机构</button>
+          <div class="capsule-tabs" role="tablist" aria-label="账号登录或注册机构">
+            <button class="capsule-tab is-active" type="button" role="tab" aria-selected="true" data-mode-tab="login">账号登录</button>
+            <button class="capsule-tab" type="button" role="tab" aria-selected="false" data-mode-tab="register">注册机构</button>
           </div>
 
-          <!-- 登录表单（默认直接展开，免弹窗点击） -->
+          <!-- 登录表单 -->
           <form id="loginForm" onsubmit="return false;">
-            <div class="field-group">
-              <label class="field-label" for="loginUser">
-                <span>账号 / 手机号</span>
-              </label>
-              <input id="loginUser" class="field-input" type="text" placeholder="请输入机构账号或手机号" autocomplete="username" />
+            <div class="field-block">
+              <label for="loginUser">账号 / 手机号</label>
+              <input id="loginUser" class="spatial-input" type="text" placeholder="请输入机构账号或手机号" autocomplete="username" />
             </div>
 
-            <div class="field-group">
-              <label class="field-label" for="loginPass">
-                <span>登录密码</span>
-              </label>
-              <input id="loginPass" class="field-input" type="password" placeholder="请输入密码" autocomplete="current-password" />
+            <div class="field-block">
+              <label for="loginPass">登录密码</label>
+              <input id="loginPass" class="spatial-input" type="password" placeholder="请输入登录密码" autocomplete="current-password" />
             </div>
 
-            <button class="submit-btn" type="submit" id="loginSubmitBtn">
+            <button class="gold-submit-btn" type="submit" id="loginSubmitBtn">
               <span>进入工作台</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
           </form>
 
           <!-- 注册机构表单 -->
           <form id="registerForm" style="display:none;" onsubmit="return false;">
-            <div class="field-group">
-              <label class="field-label" for="regOrg">
-                <span>旅游机构名称</span>
-              </label>
-              <input id="regOrg" class="field-input" type="text" placeholder="请输入旅行社或机构全称" />
+            <div class="field-block">
+              <label for="regOrg">旅游机构名称</label>
+              <input id="regOrg" class="spatial-input" type="text" placeholder="请输入旅行社或旅游机构全称" />
             </div>
 
-            <div class="field-group">
-              <label class="field-label" for="regPhone">
-                <span>管理员手机号</span>
-              </label>
-              <input id="regPhone" class="field-input" type="tel" placeholder="用于登录与管理团队成员" />
+            <div class="field-block">
+              <label for="regPhone">管理员手机号</label>
+              <input id="regPhone" class="spatial-input" type="tel" placeholder="用于开通主账号与团队管理" />
             </div>
 
-            <div class="field-group">
-              <label class="field-label" for="regPass">
-                <span>设置密码</span>
-              </label>
-              <input id="regPass" class="field-input" type="password" placeholder="请设置 8 位以上登录密码" />
+            <div class="field-block">
+              <label for="regPass">设置密码</label>
+              <input id="regPass" class="spatial-input" type="password" placeholder="请设置 8 位以上安全密码" />
             </div>
 
-            <button class="submit-btn" type="submit" id="regSubmitBtn">
-              <span>开通机构账号</span>
+            <button class="gold-submit-btn" type="submit" id="regSubmitBtn">
+              <span>创建机构工作台</span>
             </button>
           </form>
 
-          <div class="auth-feedback" id="authFeedback"></div>
+          <div class="capsule-feedback" id="authFeedback"></div>
 
-          <div class="wechat-role-footnote">
-            <span class="mp-dot-badge"><i class="mp-green-dot"></i>导游与顾问端</span>
-            <a href="#endpoints" class="topbar-link">请在对应微信小程序登录 →</a>
+          <div class="capsule-footer-note">
+            <span class="mp-status"><i class="mp-dot"></i>导游与顾问端</span>
+            <a href="#endpoints" class="topbar-link" style="font-size:12px;">微信小程序授权登录 →</a>
           </div>
         </div>
       </div>
 
-      <a href="#overview" class="scroll-whisper" aria-label="向下了解平台概览">
-        <span>初次到访？下拉了解平台协同模块</span>
+      <a href="#overview" class="scroll-cue" aria-label="向下了解平台核心架构">
+        <span>探索平台协同底座</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </a>
     </section>
 
-    <!-- ==================== 第二屏（轻量下拉区）：四大核心模块，极简少字 ==================== -->
-    <section class="calm-section is-alt" id="overview">
+    <!-- ==================== 第二屏：四大核心协同底座（流光聚光灯卡片，极简克制） ==================== -->
+    <section class="editorial-section" id="overview">
       <div class="container">
-        <div class="calm-header" data-reveal>
-          <span class="calm-kicker">CORE WORKFLOW</span>
-          <h2 class="calm-title">围绕日常计调协同，只留真正顺手的模块</h2>
-          <p class="calm-desc">界面干净克制，把分散的资源、团期进度与外勤沟通收拢到一处。</p>
+        <div class="editorial-head" data-reveal>
+          <span class="editorial-kicker">CORE ARCHITECTURE</span>
+          <h2 class="editorial-title">精密协同，隐于从容</h2>
+          <p class="editorial-sub">将繁杂的团期进度、共享供应商档案与外勤微端收拢于同一套高可靠工作台。</p>
         </div>
 
-        <div class="calm-features-grid">
-          <article class="calm-feature-card" data-reveal>
-            <div class="feature-icon-wrap">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <div class="luxury-grid-4">
+          <article class="spotlight-card" data-reveal>
+            <div class="card-num-icon">
+              <div class="gold-icon-frame">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <span class="card-index">01</span>
             </div>
-            <h3>团期与行程进度管理</h3>
-            <p>统一管理客户预约、团队与散拼班期，每个团的各项安排落实到哪一步清晰可查。</p>
+            <h3>团期与行程进度统筹</h3>
+            <p>统一管理客户预约、团队与散拼班期，每个团的资源落实节点全局清晰可溯。</p>
           </article>
 
-          <article class="calm-feature-card" data-reveal>
-            <div class="feature-icon-wrap">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <article class="spotlight-card" data-reveal>
+            <div class="card-num-icon">
+              <div class="gold-icon-frame">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <span class="card-index">02</span>
             </div>
             <h3>共享业务资源沉淀</h3>
-            <p>车队、酒店、餐厅、景区与导游档案在机构内统一维护共享，合作经验持续留存。</p>
+            <p>车队、酒店、餐厅、景区与导游档案在机构内统一维护，团队经验转化为长期资产。</p>
           </article>
 
-          <article class="calm-feature-card" data-reveal>
-            <div class="feature-icon-wrap">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <article class="spotlight-card" data-reveal>
+            <div class="card-num-icon">
+              <div class="gold-icon-frame">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </div>
+              <span class="card-index">03</span>
             </div>
             <h3>导游派单与微端同步</h3>
-            <p>后台派单与任务交接直达导游微信小程序，外勤接单、带团反馈与内勤实时衔接。</p>
+            <p>后台派单与任务交接直达导游微信小程序，外勤接单、带团反馈与内勤实时同频。</p>
           </article>
 
-          <article class="calm-feature-card" data-reveal>
-            <div class="feature-icon-wrap">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          <article class="spotlight-card" data-reveal>
+            <div class="card-num-icon">
+              <div class="gold-icon-frame">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+              </div>
+              <span class="card-index">04</span>
             </div>
             <h3>团队权限与经营总览</h3>
-            <p>支持机构多成员角色权限配置，单团账目汇总与运营数据报表清爽直观。</p>
+            <p>多成员角色权限清晰配置，单团账目汇总与运营数据报表直观呈现。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 第三屏（轻量下拉区）：PC 与微信小程序角色分工 ==================== -->
-    <section class="calm-section" id="endpoints">
+    <!-- ==================== 第三屏：PC 工作台 × 微信小程序双端分工 ==================== -->
+    <section class="editorial-section is-alt" id="endpoints">
       <div class="container">
-        <div class="calm-header" data-reveal>
-          <span class="calm-kicker">ACCESS ENDPOINTS</span>
-          <h2 class="calm-title">不同角色，各就各位</h2>
-          <p class="calm-desc">机构团队在电脑端操盘全局，导游与顾问在微信端轻装接入。</p>
+        <div class="editorial-head" data-reveal>
+          <span class="editorial-kicker">MULTI-ENDPOINT SYNERGY</span>
+          <h2 class="editorial-title">双端咬合，各司其职</h2>
+          <p class="editorial-sub">桌面端专注机构全局调度，微信小程序端让外勤导游与顾问轻装随行。</p>
         </div>
 
-        <div class="endpoints-grid">
-          <div class="endpoint-card" data-reveal>
+        <div class="endpoints-duo">
+          <div class="endpoint-panel" data-reveal>
             <div>
-              <span class="endpoint-badge">PC 网页端</span>
-              <h3>旅游机构管理后台</h3>
-              <p>面向旅行社与旅游机构团队，在桌面浏览器内完成日常计调与管理作业。</p>
-              <ul class="clean-list">
-                <li><span class="clean-dot"></span><span>机构专属工作台与团队成员权限管理</span></li>
-                <li><span class="clean-dot"></span><span>客户预约、散拼与团队订单统一调度</span></li>
-                <li><span class="clean-dot"></span><span>供应商资源维护与机构经营数据汇总</span></li>
+              <span class="role-pill">PC 桌面端</span>
+              <h3>旅游机构管理工作台</h3>
+              <p>面向旅行社与旅游机构团队，在浏览器中完成日常排团调度、资源维护与成员管理。</p>
+              <ul class="gold-bullet-list">
+                <li><span class="diamond-dot"></span><span>机构专属管理空间与团队角色权限配置</span></li>
+                <li><span class="diamond-dot"></span><span>客户预约、散拼与团队班期统一调度跟踪</span></li>
+                <li><span class="diamond-dot"></span><span>共享供应商库维护与机构运营数据报表</span></li>
               </ul>
             </div>
-            <button class="ghost-action-link" type="button" id="jumpToRegisterBtn">
-              <span>前往首屏注册机构账号</span>
+
+            <button class="gold-link-btn" type="button" id="jumpToRegisterBtn">
+              <span>前往首屏注册旅游机构账号</span>
               <span>↑</span>
             </button>
           </div>
 
-          <div class="endpoint-card" data-reveal>
+          <div class="endpoint-panel" data-reveal>
             <div>
-              <span class="endpoint-badge is-mp">微信小程序端</span>
+              <span class="role-pill is-wechat">微信小程序端</span>
               <h3>导游端与顾问端</h3>
-              <p>外勤导游与顾问无需在 PC 端注册，直接通过各自对应的微信小程序授权登录。</p>
-              <ul class="clean-list">
-                <li><span class="clean-dot"></span><span>导游由平台或机构业务关系配置接入，手机查收派单与报账</span></li>
-                <li><span class="clean-dot"></span><span>顾问凭机构专属邀请码绑定（仅限已开通顾问模式的机构）</span></li>
-                <li><span class="clean-dot"></span><span>随时随地与机构后台保持行程与客户信息同步</span></li>
+              <p>导游与旅游顾问无需在电脑端注册，直接通过各自专属微信小程序授权接入。</p>
+              <ul class="gold-bullet-list">
+                <li><span class="diamond-dot"></span><span>导游由平台或业务关系配置，手机随时接单与随团报账</span></li>
+                <li><span class="diamond-dot"></span><span>顾问凭机构专属邀请码绑定（适用于已开通顾问模式的机构）</span></li>
+                <li><span class="diamond-dot"></span><span>外勤动态与机构后台实时保持双向同步</span></li>
               </ul>
             </div>
-            <span style="font-size:13px;color:var(--text-muted);">打开微信搜索对应角色小程序即可登录</span>
+
+            <span style="font-size:13px;color:var(--text-muted);">在微信内打开对应角色小程序即可授权登录</span>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== 极简页脚 ==================== -->
-  <footer class="calm-footer">
-    <div class="container footer-inner">
+  <!-- ==================== 极简高定页脚 ==================== -->
+  <footer class="luxury-footer">
+    <div class="container footer-row">
       <span>© 2026 和琢 · 智能旅行调度系统 (www.hezhuoai.com)</span>
-      <div style="display:flex;align-items:center;gap:20px;">
-        <a href="#top" class="topbar-link">返回工作台登录 ↑</a>
-      </div>
+      <a href="#top" class="topbar-link">返回首屏登录 ↑</a>
     </div>
   </footer>
 
+  <script src="./engine-webgl2.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
